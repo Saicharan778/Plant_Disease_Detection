@@ -1,0 +1,6 @@
+
+venv/
+__pycache__/
+*.pyc
+Plant_Disease_Model.pkl
+
