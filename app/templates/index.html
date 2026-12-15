@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Disease Detection System</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="background">
+      <div class="container">
+        <div class="header">
+          <h1>Crop Disease Detection System</h1>
+
+          <p>Upload a leaf image and detect crop diseases instantly.</p>
+        </div>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+          <div class="upload-box">
+            <h2>Choose a Leaf Image</h2>
+
+            <p>PNG, JPG, JPEG Supported</p>
+
+            <input type="file" name="image" accept="image/*" required />
+          </div>
+
+          <button type="submit">Predict Disease</button>
+        </form>
+
+        {% if prediction %}
+
+        <div class="cards">
+          <div class="card">
+            <h2>Uploaded Image</h2>
+
+            <img src="{{ image }}" alt="Uploaded Leaf" />
+          </div>
+
+          <div class="card">
+            <h2>Prediction Result</h2>
+
+            <h3>{{ prediction }}</h3>
+
+            <div class="info">
+              <h4>Description</h4>
+
+              <p>{{ description }}</p>
+            </div>
+
+            <div class="info">
+              <h4>Treatment</h4>
+
+              <p>{{ treatment }}</p>
+            </div>
+          </div>
+        </div>
+
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
