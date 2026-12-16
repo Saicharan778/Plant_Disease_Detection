@@ -89,6 +89,10 @@ disease_info = {
     "Tomato - Yellow Leaf Curl Virus": {
         "description": "Tomato Yellow Leaf Curl Virus causes upward curling, yellowing of leaves, stunted growth, and poor fruit production.",
         "treatment": "Control whiteflies using insecticides or sticky traps, remove infected plants, and use resistant varieties."
+    },
+    "Invalid": {
+        "description": "The uploaded image does not appear to match any of the trained plant disease categories.",
+        "treatment": "Please upload a clear image of an Apple, Corn, Grape, Potato or Tomato leaf."
     }
 
 }

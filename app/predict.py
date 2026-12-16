@@ -11,6 +11,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "Plant_Disease_Model.pkl"
 
 model = joblib.load(MODEL_PATH)
+THRESHOLD = 0.7
 
 
 def predict_disease(image_path):
@@ -34,18 +35,21 @@ def predict_disease(image_path):
     features = image.flatten().reshape(1, -1)
 
    
-    prediction = model.predict(features)[0]
+    probabilities = model.predict_proba(features)[0]
 
-    
-    if prediction in disease_info:
-        description = disease_info[prediction]["description"]
-        treatment = disease_info[prediction]["treatment"]
+    confidence = max(probabilities)
+
+    if confidence < THRESHOLD:
+        prediction = "Invalid"
     else:
-        description = "No description available."
-        treatment = "No treatment available."
+        prediction = model.classes_[probabilities.argmax()]
+
+    description = disease_info[prediction]["description"]
+    treatment = disease_info[prediction]["treatment"]
 
     return {
         "prediction": prediction,
         "description": description,
-        "treatment": treatment
+        "treatment": treatment,
+        
     }
