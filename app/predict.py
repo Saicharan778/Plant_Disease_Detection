@@ -11,7 +11,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "Plant_Disease_Model.pkl"
 
 model = joblib.load(MODEL_PATH)
-THRESHOLD = 0.7
+THRESHOLD = 0.3
 
 
 def predict_disease(image_path):
@@ -51,5 +51,5 @@ def predict_disease(image_path):
         "prediction": prediction,
         "description": description,
         "treatment": treatment,
-        
+      
     }
